@@ -27,6 +27,14 @@ db.exec(`
     session_id TEXT NOT NULL,
     PRIMARY KEY (review_id, session_id)
   );
+
+  CREATE TABLE IF NOT EXISTS song_ratings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    review_id INTEGER NOT NULL REFERENCES reviews(id) ON DELETE CASCADE,
+    song_name TEXT NOT NULL,
+    rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 10),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
 `);
 
 // Seed sample reviews if empty
@@ -51,6 +59,19 @@ if (c === 0) {
   seed.run('Igor', 'Tyler, the Creator', 'Neo-Soul', 9,
     "Tyler's most cohesive and emotionally raw work. Told as a heartbreak narrative with a cast of characters, Igor blends genres seamlessly and showcases real artistic maturity. 'EARFQUAKE' is an all-timer chorus.",
     'Dev A.', '#EA580C', 21);
+
+  // Seed song ratings for each review
+  const songSeed = db.prepare('INSERT INTO song_ratings (review_id, song_name, rating) VALUES (?, ?, ?)');
+  // To Pimp a Butterfly
+  for (const [s, r] of [['Wesley\'s Theory', 10], ['King Kunta', 10], ['Alright', 10], ['These Walls', 8], ['u', 9], ['Momma', 8], ['The Blacker the Berry', 10]]) songSeed.run(1, s, r);
+  // Blonde
+  for (const [s, r] of [['Nikes', 9], ['Ivy', 10], ['Pink + White', 10], ['Self Control', 10], ['White Ferrari', 9], ['Godspeed', 9]]) songSeed.run(2, s, r);
+  // Currents
+  for (const [s, r] of [['Let It Happen', 10], ['The Moment', 8], ['Yes I\'m Changing', 9], ['Eventually', 9], ['The Less I Know The Better', 10], ['New Person, Same Old Mistakes', 9]]) songSeed.run(3, s, r);
+  // Punisher
+  for (const [s, r] of [['Garden Song', 9], ['Savior Complex', 10], ['Moon Song', 10], ['Graceland Too', 9], ['Halloween', 8], ['Funeral', 9]]) songSeed.run(4, s, r);
+  // Igor
+  for (const [s, r] of [['EARFQUAKE', 10], ['I THINK', 9], ['RUNNING OUT OF TIME', 8], ['NEW MAGIC WAND', 9], ['A BOY IS A GUN*', 10], ['GONE, GONE / THANK YOU', 10]]) songSeed.run(5, s, r);
 }
 
 export default db;

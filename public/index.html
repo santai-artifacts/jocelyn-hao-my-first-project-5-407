@@ -514,6 +514,115 @@
     .detail-reviewer strong { color: var(--text-muted); }
     .detail-date { font-size: 0.8rem; color: var(--text-dim); }
 
+    /* ── SONG RATINGS ── */
+    .songs-section {
+      border-top: 1px solid var(--border);
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+    }
+    .songs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .songs-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    .songs-avg {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 50px;
+      padding: 0.15rem 0.6rem;
+    }
+    .songs-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.25rem; }
+    .song-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .song-num { font-size: 0.72rem; color: var(--text-dim); width: 1.2rem; text-align: right; flex-shrink: 0; }
+    .song-name { font-size: 0.88rem; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .song-bar-wrap { width: 80px; flex-shrink: 0; }
+    .song-bar-bg { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .song-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); transition: width 0.4s ease; }
+    .song-score { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); width: 2rem; text-align: right; flex-shrink: 0; }
+    .song-delete {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+    .song-item:hover .song-delete { opacity: 1; }
+    .song-delete:hover { color: var(--red); }
+    .song-empty { font-size: 0.85rem; color: var(--text-dim); text-align: center; padding: 0.75rem 0 1rem; }
+
+    /* Add track form */
+    .song-form {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+    .song-input {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      min-width: 0;
+    }
+    .song-input:focus { border-color: var(--accent); }
+    .song-input::placeholder { color: var(--text-dim); }
+    .song-mini-picker {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .song-mini-btn {
+      width: 26px;
+      height: 36px;
+      border: none;
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+      border-left: 1px solid var(--border);
+      line-height: 1;
+    }
+    .song-mini-btn:first-child { border-left: none; }
+    .song-mini-btn:hover { background: var(--border); color: var(--text); }
+    .song-mini-btn.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .song-add-btn {
+      padding: 0 0.85rem;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .song-add-btn:hover { background: var(--accent-light); }
+    .song-add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
     /* ── TOAST ── */
     .toast {
       position: fixed;
@@ -949,11 +1058,48 @@
   });
 
   // ── Detail Modal ───────────────────────────────────────────────────────────
-  function openDetail(id) {
+  function songListHtml(songs, reviewId) {
+    if (!songs.length) return `<li class="song-empty">No track ratings yet — be the first to add one!</li>`;
+    return songs.map((s, i) => `
+      <li class="song-item">
+        <span class="song-num">${i + 1}</span>
+        <span class="song-name" title="${s.song_name}">${s.song_name}</span>
+        <div class="song-bar-wrap">
+          <div class="song-bar-bg"><div class="song-bar-fill" style="width:${s.rating * 10}%"></div></div>
+        </div>
+        <span class="song-score">${s.rating}/10</span>
+        <button class="song-delete" title="Remove" data-song-id="${s.id}">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </li>`).join('');
+  }
+
+  function updateSongsUI(songs) {
+    const list = document.getElementById('songsList');
+    const avgEl = document.getElementById('songsAvg');
+    if (!list) return;
+    list.innerHTML = songListHtml(songs);
+    if (avgEl) {
+      const avg = songs.length ? (songs.reduce((s, x) => s + x.rating, 0) / songs.length).toFixed(1) : null;
+      avgEl.textContent = avg ? `avg ${avg}` : '';
+      avgEl.style.display = avg ? '' : 'none';
+    }
+  }
+
+  async function openDetail(id) {
     const r = reviews.find(x => x.id === id);
     if (!r) return;
     const liked = likedSet.has(r.id);
-    document.getElementById('detailContent').innerHTML = `
+
+    const content = document.getElementById('detailContent');
+    content.style.position = 'relative';
+
+    let songs = [];
+    try { songs = await (await fetch(`/api/reviews/${id}/songs`)).json(); } catch {}
+
+    content.innerHTML = `
       <div class="detail-cover" style="background:${r.cover_color}20">
         <div class="detail-blur" style="background:${r.cover_color}"></div>
         <div class="detail-cover-art">${albumEmoji(r.genre)}</div>
@@ -981,16 +1127,83 @@
           </button>
         </div>
       </div>
+      <div class="songs-section" id="songsSection">
+        <div class="songs-header">
+          <span class="songs-title">Track Ratings</span>
+          <span class="songs-avg" id="songsAvg" style="${songs.length ? '' : 'display:none'}">
+            ${songs.length ? 'avg ' + (songs.reduce((s,x)=>s+x.rating,0)/songs.length).toFixed(1) : ''}
+          </span>
+        </div>
+        <ul class="songs-list" id="songsList">${songListHtml(songs)}</ul>
+        <form class="song-form" id="songForm">
+          <input class="song-input" id="songNameInput" type="text" placeholder="Track name…" maxlength="100" autocomplete="off" />
+          <div class="song-mini-picker" id="songRatingPicker"></div>
+          <button class="song-add-btn" type="submit">Add</button>
+        </form>
+      </div>
       <button class="modal-close" id="closeDetailBtn" aria-label="Close" style="position:absolute;top:1.5rem;right:1.5rem">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path d="M18 6 6 18M6 6l12 12"/>
         </svg>
       </button>`;
 
-    document.getElementById('detailContent').style.position = 'relative';
     document.getElementById('detailModal').classList.add('open');
     document.getElementById('closeDetailBtn').addEventListener('click', () => {
       document.getElementById('detailModal').classList.remove('open');
+    });
+
+    // Build mini rating picker for song form
+    let songRating = 0;
+    const picker = document.getElementById('songRatingPicker');
+    for (let i = 1; i <= 10; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'song-mini-btn';
+      btn.textContent = i;
+      btn.addEventListener('click', () => {
+        songRating = i;
+        picker.querySelectorAll('.song-mini-btn').forEach(b => b.classList.toggle('sel', Number(b.textContent) === i));
+      });
+      picker.appendChild(btn);
+    }
+
+    // Song form submit
+    document.getElementById('songForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('songNameInput').value.trim();
+      if (!name) { showToast('Enter a track name', 'error'); return; }
+      if (!songRating) { showToast('Pick a rating first', 'error'); return; }
+      const addBtn = e.target.querySelector('.song-add-btn');
+      addBtn.disabled = true;
+      try {
+        const res = await fetch(`/api/reviews/${id}/songs`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ song_name: name, rating: songRating }),
+        });
+        if (!res.ok) throw new Error((await res.json()).error);
+        const updated = await (await fetch(`/api/reviews/${id}/songs`)).json();
+        updateSongsUI(updated);
+        document.getElementById('songNameInput').value = '';
+        songRating = 0;
+        picker.querySelectorAll('.song-mini-btn').forEach(b => b.classList.remove('sel'));
+      } catch (err) {
+        showToast(err.message || 'Failed to add track', 'error');
+      } finally {
+        addBtn.disabled = false;
+      }
+    });
+
+    // Song delete via event delegation on the list
+    document.getElementById('songsList').addEventListener('click', async e => {
+      const btn = e.target.closest('.song-delete');
+      if (!btn) return;
+      const songId = btn.dataset.songId;
+      try {
+        await fetch(`/api/songs/${songId}`, { method: 'DELETE' });
+        const updated = await (await fetch(`/api/reviews/${id}/songs`)).json();
+        updateSongsUI(updated);
+      } catch {}
     });
   }
   document.getElementById('detailModal').addEventListener('click', e => {

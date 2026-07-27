@@ -87,6 +87,29 @@ app.post('/api/reviews/:id/like', async (c) => {
   }
 });
 
+app.get('/api/reviews/:id/songs', (c) => {
+  const songs = db.prepare('SELECT * FROM song_ratings WHERE review_id = ? ORDER BY created_at ASC').all(c.req.param('id'));
+  return c.json(songs);
+});
+
+app.post('/api/reviews/:id/songs', async (c) => {
+  const id = c.req.param('id');
+  const { song_name, rating } = await c.req.json();
+  if (!song_name || !song_name.trim()) return c.json({ error: 'Song name required' }, 400);
+  if (!rating || rating < 1 || rating > 10) return c.json({ error: 'Rating must be 1–10' }, 400);
+  const review = db.prepare('SELECT id FROM reviews WHERE id = ?').get(id);
+  if (!review) return c.json({ error: 'Review not found' }, 404);
+  const song = db.prepare('INSERT INTO song_ratings (review_id, song_name, rating) VALUES (?, ?, ?) RETURNING *')
+    .get(id, song_name.trim(), Number(rating));
+  return c.json(song, 201);
+});
+
+app.delete('/api/songs/:id', (c) => {
+  const result = db.prepare('DELETE FROM song_ratings WHERE id = ?').run(c.req.param('id'));
+  if (result.changes === 0) return c.json({ error: 'Not found' }, 404);
+  return c.json({ ok: true });
+});
+
 app.get('/api/genres', (c) => {
   const genres = db.prepare('SELECT DISTINCT genre FROM reviews ORDER BY genre').all();
   return c.json(genres.map(g => g.genre));

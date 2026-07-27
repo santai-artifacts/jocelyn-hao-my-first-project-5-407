@@ -60,18 +60,56 @@ if (c === 0) {
     "Tyler's most cohesive and emotionally raw work. Told as a heartbreak narrative with a cast of characters, Igor blends genres seamlessly and showcases real artistic maturity. 'EARFQUAKE' is an all-timer chorus.",
     'Dev A.', '#EA580C', 21);
 
-  // Seed song ratings for each review
+}
+
+// Seed song ratings independently so they're added even when reviews already exist
+const { sc } = db.prepare('SELECT COUNT(*) as sc FROM song_ratings').get();
+if (sc === 0) {
+  // Look up review IDs by album name so this works regardless of insertion order
+  const getId = db.prepare('SELECT id FROM reviews WHERE album_name = ?');
   const songSeed = db.prepare('INSERT INTO song_ratings (review_id, song_name, rating) VALUES (?, ?, ?)');
-  // To Pimp a Butterfly
-  for (const [s, r] of [['Wesley\'s Theory', 10], ['King Kunta', 10], ['Alright', 10], ['These Walls', 8], ['u', 9], ['Momma', 8], ['The Blacker the Berry', 10]]) songSeed.run(1, s, r);
-  // Blonde
-  for (const [s, r] of [['Nikes', 9], ['Ivy', 10], ['Pink + White', 10], ['Self Control', 10], ['White Ferrari', 9], ['Godspeed', 9]]) songSeed.run(2, s, r);
-  // Currents
-  for (const [s, r] of [['Let It Happen', 10], ['The Moment', 8], ['Yes I\'m Changing', 9], ['Eventually', 9], ['The Less I Know The Better', 10], ['New Person, Same Old Mistakes', 9]]) songSeed.run(3, s, r);
-  // Punisher
-  for (const [s, r] of [['Garden Song', 9], ['Savior Complex', 10], ['Moon Song', 10], ['Graceland Too', 9], ['Halloween', 8], ['Funeral', 9]]) songSeed.run(4, s, r);
-  // Igor
-  for (const [s, r] of [['EARFQUAKE', 10], ['I THINK', 9], ['RUNNING OUT OF TIME', 8], ['NEW MAGIC WAND', 9], ['A BOY IS A GUN*', 10], ['GONE, GONE / THANK YOU', 10]]) songSeed.run(5, s, r);
+
+  const albums = [
+    { name: 'To Pimp a Butterfly', tracks: [
+      ["Wesley's Theory", 10], ['King Kunta', 10], ['Institutionalized', 8],
+      ['These Walls', 8], ['u', 9], ['Alright', 10], ['For Sale?', 8],
+      ['Momma', 8], ["Hood Politics", 8], ['How Much a Dollar Cost', 10],
+      ['Complexion', 9], ['The Blacker the Berry', 10], ['You Ain\'t Gotta Lie', 7],
+      ['i', 9], ['Mortal Man', 10],
+    ]},
+    { name: 'Blonde', tracks: [
+      ['Nikes', 9], ['Ivy', 10], ['Pink + White', 10], ['Be Yourself', 7],
+      ['Solo', 9], ['Skyline To', 8], ['Self Control', 10], ['Good Guy', 8],
+      ['Nights', 10], ['Solo (Reprise)', 8], ['Pretty Sweet', 8],
+      ['Facebook Story', 7], ['Close to You', 9], ['White Ferrari', 10],
+      ['Seigfried', 9], ['Godspeed', 10], ['Futura Free', 9],
+    ]},
+    { name: 'Currents', tracks: [
+      ['Let It Happen', 10], ['Nangs', 8], ['The Moment', 8],
+      ["Yes I'm Changing", 9], ['Eventually', 9], ['Gossip', 7],
+      ['The Less I Know The Better', 10], ['Past Life', 8],
+      ['Disciples', 8], ["New Person, Same Old Mistakes", 9],
+    ]},
+    { name: 'Punisher', tracks: [
+      ['DVD Menu', 7], ['Garden Song', 9], ['Savior Complex', 10],
+      ['Halloween', 8], ['Chinese Satellite', 9], ['Moon Song', 10],
+      ['Savior Complex (Live)', 8], ['Kyoto', 10], ['Punisher', 9],
+      ['Graceland Too', 9], ['I Know the End', 10],
+    ]},
+    { name: 'Igor', tracks: [
+      ['IGOR\'S THEME', 8], ['EARFQUAKE', 10], ['I THINK', 9],
+      ['EXACTLY WHAT YOU RUN FROM', 8], ['RUNNING OUT OF TIME', 8],
+      ['NEW MAGIC WAND', 9], ['A BOY IS A GUN*', 10],
+      ['PUPPET', 9], ['WHAT\'S GOOD', 8], ['GONE, GONE / THANK YOU', 10],
+      ['I DON\'T LOVE YOU ANYMORE', 9], ['ARE WE STILL FRIENDS?', 9],
+    ]},
+  ];
+
+  for (const { name, tracks } of albums) {
+    const row = getId.get(name);
+    if (!row) continue;
+    for (const [song, rating] of tracks) songSeed.run(row.id, song, rating);
+  }
 }
 
 export default db;

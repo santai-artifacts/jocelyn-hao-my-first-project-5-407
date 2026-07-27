@@ -1,12 +1,14 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
-import { serveStatic } from '@hono/node-server/serve-static';
 import { serve } from '@hono/node-server';
-import { dirname, join } from 'path';
+import { dirname, join, extname } from 'path';
 import { fileURLToPath } from 'url';
+import { readFileSync } from 'fs';
 import db from './db.mjs';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
+const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.ico': 'image/x-icon', '.png': 'image/png', '.svg': 'image/svg+xml' };
+
 const app = new Hono();
 app.use('*', cors());
 
@@ -92,8 +94,19 @@ app.get('/api/genres', (c) => {
 
 // ─── Static files ─────────────────────────────────────────────────────────────
 
-app.use('/*', serveStatic({ root: './public' }));
-app.get('*', serveStatic({ path: './public/index.html' }));
+app.get('*', (c) => {
+  const pathname = new URL(c.req.url).pathname;
+  const target = pathname === '/' ? 'index.html' : pathname.replace(/^\//, '');
+  const filePath = join(__dir, 'public', target);
+  try {
+    const content = readFileSync(filePath);
+    const mime = MIME[extname(filePath)] || 'application/octet-stream';
+    return new Response(content, { headers: { 'Content-Type': mime } });
+  } catch {
+    const html = readFileSync(join(__dir, 'public', 'index.html'));
+    return new Response(html, { headers: { 'Content-Type': 'text/html' } });
+  }
+});
 
 // ─── Start ────────────────────────────────────────────────────────────────────
 

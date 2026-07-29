@@ -54,7 +54,7 @@
       align-items: center;
       justify-content: space-between;
       height: 64px;
-      gap: 1.5rem;
+      gap: 1rem;
     }
     .logo {
       font-family: 'Playfair Display', serif;
@@ -63,6 +63,7 @@
       text-decoration: none;
       letter-spacing: -0.02em;
       flex-shrink: 0;
+      cursor: pointer;
     }
     .logo span { color: var(--accent-light); }
     .nav-search {
@@ -91,6 +92,12 @@
       color: var(--text-dim);
       pointer-events: none;
     }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
     .btn-write {
       background: var(--accent);
       color: #fff;
@@ -101,11 +108,105 @@
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s, transform 0.1s;
-      flex-shrink: 0;
       white-space: nowrap;
     }
     .btn-write:hover { background: var(--accent-light); }
     .btn-write:active { transform: scale(0.97); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.45rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent-light); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-light);
+      border: 1px solid var(--accent);
+      border-radius: 50px;
+      padding: 0.45rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-outline:hover { background: var(--accent); color: #fff; }
+
+    /* ── USER AVATAR / DROPDOWN ── */
+    .nav-auth-btns { display: flex; align-items: center; gap: 0.5rem; }
+    .nav-user-wrap { position: relative; display: flex; align-items: center; }
+    .avatar-btn {
+      background: none;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      padding: 2px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      display: flex;
+    }
+    .avatar-btn:hover { border-color: var(--accent); }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+      letter-spacing: 0;
+      flex-shrink: 0;
+    }
+    .user-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-width: 180px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.15s, transform 0.15s;
+      z-index: 200;
+    }
+    .user-dropdown.open { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .dropdown-label {
+      padding: 0.65rem 1rem 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .dropdown-divider { height: 1px; background: var(--border); }
+    .dropdown-item {
+      display: block;
+      width: 100%;
+      padding: 0.65rem 1rem;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 0.875rem;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s;
+      text-decoration: none;
+    }
+    .dropdown-item:hover { background: var(--surface2); }
+    .dropdown-item.danger { color: #f87171; }
 
     /* ── HERO ── */
     .hero {
@@ -287,6 +388,18 @@
     }
     .reviewer { font-size: 0.75rem; color: var(--text-dim); }
     .reviewer strong { color: var(--text-muted); }
+    .reviewer-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: inherit;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s;
+    }
+    .reviewer-link:hover { color: var(--accent-light); }
     .like-btn {
       display: flex;
       align-items: center;
@@ -365,6 +478,7 @@
       align-items: center;
       justify-content: center;
       transition: background 0.15s;
+      flex-shrink: 0;
     }
     .modal-close:hover { background: var(--border); }
 
@@ -387,11 +501,12 @@
     }
     input:focus, textarea:focus, select:focus { border-color: var(--accent); }
     input::placeholder, textarea::placeholder { color: var(--text-dim); }
+    input:disabled { opacity: 0.6; cursor: not-allowed; }
     select option { background: var(--surface2); }
     textarea { resize: vertical; min-height: 120px; }
 
     /* Rating picker */
-    .rating-picker { display: flex; gap: 0.4rem; align-items: center; }
+    .rating-picker { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
     .rating-picker button {
       width: 36px;
       height: 36px;
@@ -416,6 +531,7 @@
       color: #f87171;
       font-size: 0.85rem;
       display: none;
+      margin-bottom: 1rem;
     }
     .form-error.visible { display: block; }
 
@@ -431,10 +547,35 @@
       cursor: pointer;
       transition: background 0.2s, transform 0.1s;
       margin-top: 1rem;
+      font-family: inherit;
     }
     .btn-submit:hover { background: var(--accent-light); }
     .btn-submit:active { transform: scale(0.98); }
     .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ── AUTH MODAL ── */
+    .auth-tabs {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 0.45rem 1rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .auth-tab.active { background: var(--accent); color: #fff; }
+    .auth-tab + .auth-tab { border-left: 1px solid var(--border); }
+    .auth-form-wrap { margin-top: 0.5rem; }
+    .field-hint { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.15rem; }
 
     /* ── DETAIL MODAL ── */
     .detail-cover {
@@ -512,6 +653,18 @@
     }
     .detail-reviewer { font-size: 0.85rem; color: var(--text-dim); }
     .detail-reviewer strong { color: var(--text-muted); }
+    .detail-reviewer-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: inherit;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s;
+    }
+    .detail-reviewer-link:hover { color: var(--accent-light); }
     .detail-date { font-size: 0.8rem; color: var(--text-dim); }
 
     /* ── SONG RATINGS ── */
@@ -619,9 +772,104 @@
       transition: background 0.15s;
       white-space: nowrap;
       flex-shrink: 0;
+      font-family: inherit;
     }
     .song-add-btn:hover { background: var(--accent-light); }
     .song-add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── PROFILE VIEW ── */
+    .profile-view { display: none; }
+    .profile-back {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.75rem 2rem 0;
+    }
+    .back-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+    .profile-header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 2rem 2.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    .avatar-xl {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.85rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .profile-info { flex: 1; min-width: 0; }
+    .profile-display-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+    .profile-username {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      margin-bottom: 0.8rem;
+    }
+    .profile-bio {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+      max-width: 520px;
+    }
+    .profile-stats {
+      display: flex;
+      gap: 2rem;
+    }
+    .profile-stat { display: flex; flex-direction: column; gap: 0.1rem; }
+    .profile-stat-val { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .profile-stat-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+    .profile-edit-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.5rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+    .profile-edit-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+    .profile-reviews-label {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
 
     /* ── TOAST ── */
     .toast {
@@ -651,6 +899,8 @@
       .hero { padding: 2.5rem 1.25rem 2rem; }
       .filters-bar, .grid-container { padding-left: 1.25rem; padding-right: 1.25rem; }
       .reviews-grid { grid-template-columns: 1fr; }
+      .profile-header { flex-direction: column; gap: 1.25rem; }
+      .btn-ghost { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -679,46 +929,97 @@
 
 <nav>
   <div class="nav-inner">
-    <a href="#" class="logo">Groove<span>s</span></a>
+    <a class="logo" id="logoLink">Groove<span>s</span></a>
     <div class="nav-search">
       <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
       </svg>
       <input type="text" id="searchInput" placeholder="Search albums or artists…" autocomplete="off" />
     </div>
-    <button class="btn-write" id="openWriteBtn">+ Write a Review</button>
+    <div class="nav-actions">
+      <button class="btn-write" id="openWriteBtn">+ Write a Review</button>
+      <!-- Logged out -->
+      <div class="nav-auth-btns" id="navAuthBtns">
+        <button class="btn-ghost" id="openLoginBtn">Log In</button>
+        <button class="btn-outline" id="openRegisterBtn">Join</button>
+      </div>
+      <!-- Logged in -->
+      <div class="nav-user-wrap" id="navUserWrap" style="display:none">
+        <button class="avatar-btn" id="avatarBtn" aria-label="Account menu">
+          <div class="avatar" id="navAvatar"></div>
+        </button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-label" id="dropdownName"></div>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" id="myProfileBtn">My Profile</button>
+          <button class="dropdown-item danger" id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+    </div>
   </div>
 </nav>
 
-<div class="hero">
-  <h1>Music reviews, <em>honestly written</em></h1>
-  <p>Discover what's worth your ears. Read and write thoughtful takes on albums that matter.</p>
+<!-- Home view -->
+<div id="homeContent">
+  <div class="hero">
+    <h1>Music reviews, <em>honestly written</em></h1>
+    <p>Discover what's worth your ears. Read and write thoughtful takes on albums that matter.</p>
+  </div>
+
+  <div class="filters-bar">
+    <span class="filter-label">Genre</span>
+    <div class="genre-pills" id="genrePills">
+      <button class="pill active" data-genre="all">All</button>
+    </div>
+    <div class="sort-group">
+      <button class="sort-btn active" data-sort="recent">Recent</button>
+      <button class="sort-btn" data-sort="top">Top Rated</button>
+    </div>
+  </div>
+
+  <div class="grid-container">
+    <div class="reviews-grid" id="reviewsGrid">
+      ${Array(6).fill(0).map(() => `
+      <div class="skeleton-card">
+        <div class="skeleton-cover skeleton"></div>
+        <div class="skeleton-body">
+          <div class="skeleton" style="height:12px;width:60%"></div>
+          <div class="skeleton" style="height:18px;width:80%"></div>
+          <div class="skeleton" style="height:12px;width:45%"></div>
+          <div class="skeleton" style="height:50px"></div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
 </div>
 
-<div class="filters-bar">
-  <span class="filter-label">Genre</span>
-  <div class="genre-pills" id="genrePills">
-    <button class="pill active" data-genre="all">All</button>
+<!-- Profile view -->
+<div class="profile-view" id="profileView">
+  <div class="profile-back">
+    <button class="back-btn" id="backToHomeBtn">← All Reviews</button>
   </div>
-  <div class="sort-group">
-    <button class="sort-btn active" data-sort="recent">Recent</button>
-    <button class="sort-btn" data-sort="top">Top Rated</button>
-  </div>
-</div>
-
-<div class="grid-container">
-  <div class="reviews-grid" id="reviewsGrid">
-    <!-- skeleton -->
-    ${Array(6).fill(0).map(() => `
-    <div class="skeleton-card">
-      <div class="skeleton-cover skeleton"></div>
-      <div class="skeleton-body">
-        <div class="skeleton" style="height:12px;width:60%"></div>
-        <div class="skeleton" style="height:18px;width:80%"></div>
-        <div class="skeleton" style="height:12px;width:45%"></div>
-        <div class="skeleton" style="height:50px"></div>
+  <div class="profile-header">
+    <div class="avatar-xl" id="profileAvatar"></div>
+    <div class="profile-info">
+      <div class="profile-display-name" id="profileName"></div>
+      <div class="profile-username" id="profileUsername"></div>
+      <div class="profile-bio" id="profileBio"></div>
+      <div class="profile-stats">
+        <div class="profile-stat">
+          <span class="profile-stat-val" id="profileStatReviews">–</span>
+          <span class="profile-stat-label">Reviews</span>
+        </div>
+        <div class="profile-stat">
+          <span class="profile-stat-val" id="profileStatSince">–</span>
+          <span class="profile-stat-label">Member since</span>
+        </div>
       </div>
-    </div>`).join('')}
+    </div>
+    <button class="profile-edit-btn" id="profileEditBtn" style="display:none">Edit Profile</button>
+  </div>
+  <div class="profile-reviews-label">Reviews</div>
+  <div class="grid-container">
+    <div class="reviews-grid" id="profileReviewsGrid"></div>
   </div>
 </div>
 
@@ -773,7 +1074,7 @@
           <label>Rating (out of 10)</label>
           <div class="rating-picker" id="ratingPicker"></div>
         </div>
-        <div class="form-field">
+        <div class="form-field" id="reviewerNameField">
           <label>Your Name</label>
           <input type="text" id="reviewerName" placeholder="e.g. Alex M." required />
         </div>
@@ -793,10 +1094,136 @@
   <div class="modal" id="detailContent"></div>
 </div>
 
+<!-- Auth modal (login / register) -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-header">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Log In</button>
+        <button class="auth-tab" data-tab="register">Sign Up</button>
+      </div>
+      <button class="modal-close" id="closeAuthBtn" aria-label="Close">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Login -->
+    <div class="auth-form-wrap" id="loginTab">
+      <div class="form-error" id="loginError"></div>
+      <form id="loginForm">
+        <div class="form-field" style="margin-bottom:1rem">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-field" style="margin-bottom:0.25rem">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-submit">Log In</button>
+      </form>
+    </div>
+
+    <!-- Register -->
+    <div class="auth-form-wrap" id="registerTab" style="display:none">
+      <div class="form-error" id="registerError"></div>
+      <form id="registerForm">
+        <div class="form-grid" style="margin-bottom:1rem">
+          <div class="form-field">
+            <label>Username</label>
+            <input type="text" id="regUsername" placeholder="groovefan" required pattern="[a-zA-Z0-9_]+" minlength="3" maxlength="20" autocomplete="username" />
+            <span class="field-hint">3–20 chars, letters/numbers/_</span>
+          </div>
+          <div class="form-field">
+            <label>Display Name</label>
+            <input type="text" id="regDisplayName" placeholder="Alex M." required maxlength="50" />
+          </div>
+        </div>
+        <div class="form-field" style="margin-bottom:1rem">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-field" style="margin-bottom:0.25rem">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn-submit">Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Edit profile modal -->
+<div class="modal-overlay" id="editProfileModal">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-header">
+      <h2 class="modal-title">Edit Profile</h2>
+      <button class="modal-close" id="closeEditProfileBtn" aria-label="Close">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="form-error" id="editProfileError"></div>
+    <form id="editProfileForm">
+      <div class="form-field" style="margin-bottom:1rem">
+        <label>Display Name</label>
+        <input type="text" id="editDisplayName" required maxlength="50" />
+      </div>
+      <div class="form-field" style="margin-bottom:0.25rem">
+        <label>Bio</label>
+        <textarea id="editBio" placeholder="Tell people about your taste in music…" maxlength="300" style="min-height:90px"></textarea>
+        <div class="char-count"><span id="bioCharCount">0</span> / 300</div>
+      </div>
+      <button type="submit" class="btn-submit">Save Changes</button>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-  // ── State ──────────────────────────────────────────────────────────────────
+  // ── Auth state ──────────────────────────────────────────────────────────────
+  const TOKEN_KEY = 'grooves_token';
+  let currentUser = null;
+
+  function getToken() { return localStorage.getItem(TOKEN_KEY); }
+  function authHeader() { const t = getToken(); return t ? { 'Authorization': `Bearer ${t}` } : {}; }
+
+  function updateNavAuth() {
+    const navAuthBtns = document.getElementById('navAuthBtns');
+    const navUserWrap = document.getElementById('navUserWrap');
+    const navAvatar = document.getElementById('navAvatar');
+    const dropdownName = document.getElementById('dropdownName');
+    if (currentUser) {
+      navAuthBtns.style.display = 'none';
+      navUserWrap.style.display = 'flex';
+      navAvatar.textContent = currentUser.display_name[0].toUpperCase();
+      navAvatar.style.background = currentUser.avatar_color;
+      dropdownName.textContent = currentUser.display_name;
+    } else {
+      navAuthBtns.style.display = 'flex';
+      navUserWrap.style.display = 'none';
+    }
+  }
+
+  async function fetchMe() {
+    const token = getToken();
+    if (!token) return;
+    try {
+      const res = await fetch('/api/auth/me', { headers: { 'Authorization': `Bearer ${token}` } });
+      if (res.ok) {
+        currentUser = (await res.json()).user;
+      } else {
+        localStorage.removeItem(TOKEN_KEY);
+        currentUser = null;
+      }
+    } catch {}
+    updateNavAuth();
+  }
+
+  // ── Reviews state ───────────────────────────────────────────────────────────
   const SESSION_ID = 'sess_' + Math.random().toString(36).slice(2);
   const likedSet = new Set(JSON.parse(localStorage.getItem('liked') || '[]'));
   let currentGenre = 'all';
@@ -804,8 +1231,9 @@
   let searchQuery = '';
   let selectedRating = 0;
   let reviews = [];
+  let currentView = 'home';
 
-  // ── Utils ──────────────────────────────────────────────────────────────────
+  // ── Utils ───────────────────────────────────────────────────────────────────
   function albumEmoji(genre) {
     const map = {
       'Hip-Hop': '🎤', 'R&B': '🎷', 'Neo-Soul': '🎸', 'Electronic': '🎛️',
@@ -842,7 +1270,7 @@
     setTimeout(() => t.classList.remove('show'), 3000);
   }
 
-  // ── API ────────────────────────────────────────────────────────────────────
+  // ── API ─────────────────────────────────────────────────────────────────────
   async function fetchReviews() {
     const params = new URLSearchParams({ sort: currentSort });
     if (currentGenre !== 'all') params.set('genre', currentGenre);
@@ -856,9 +1284,12 @@
     return res.json();
   }
 
-  // ── Render ─────────────────────────────────────────────────────────────────
+  // ── Render card ─────────────────────────────────────────────────────────────
   function renderCard(r) {
     const liked = likedSet.has(r.id);
+    const reviewerHtml = r.username
+      ? `<button class="reviewer-link" onclick="showProfile(event,'${r.username}')">${r.reviewer_name}</button>`
+      : `<strong>${r.reviewer_name}</strong>`;
     return `
     <div class="card" data-id="${r.id}">
       <div class="card-cover" style="background:${r.cover_color}20">
@@ -877,7 +1308,7 @@
         <div class="card-artist">${r.artist}</div>
         <p class="card-excerpt">${r.review_text}</p>
         <div class="card-footer">
-          <span class="reviewer">by <strong>${r.reviewer_name}</strong> · ${timeAgo(r.created_at)}</span>
+          <span class="reviewer">by ${reviewerHtml} · ${timeAgo(r.created_at)}</span>
           <button class="like-btn ${liked ? 'liked' : ''}" data-id="${r.id}" onclick="toggleLike(event, ${r.id})">
             <svg viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -905,12 +1336,12 @@
         grid.innerHTML = reviews.map(renderCard).join('');
         grid.querySelectorAll('.card').forEach(card => {
           card.addEventListener('click', e => {
-            if (e.target.closest('.like-btn')) return;
+            if (e.target.closest('.like-btn') || e.target.closest('.reviewer-link')) return;
             openDetail(Number(card.dataset.id));
           });
         });
       }
-    } catch (err) {
+    } catch {
       grid.innerHTML = `<div class="state-box" style="grid-column:1/-1"><p>Failed to load reviews. Please refresh.</p></div>`;
     }
   }
@@ -919,18 +1350,17 @@
     try {
       const genres = await fetchGenres();
       const pills = document.getElementById('genrePills');
-      const allPill = pills.querySelector('[data-genre="all"]');
       genres.forEach(g => {
         const btn = document.createElement('button');
         btn.className = 'pill';
         btn.dataset.genre = g;
         btn.textContent = g;
-        pills.insertBefore(btn, null);
+        pills.appendChild(btn);
       });
     } catch {}
   }
 
-  // ── Genre / Sort ───────────────────────────────────────────────────────────
+  // ── Genre / Sort ─────────────────────────────────────────────────────────────
   document.getElementById('genrePills').addEventListener('click', e => {
     const btn = e.target.closest('.pill');
     if (!btn) return;
@@ -958,7 +1388,7 @@
     }, 350);
   });
 
-  // ── Like ───────────────────────────────────────────────────────────────────
+  // ── Like ─────────────────────────────────────────────────────────────────────
   async function toggleLike(e, id) {
     e.stopPropagation();
     const btn = e.currentTarget;
@@ -977,7 +1407,7 @@
     } catch {}
   }
 
-  // ── Write Modal ────────────────────────────────────────────────────────────
+  // ── Write Modal ─────────────────────────────────────────────────────────────
   const ratingPicker = document.getElementById('ratingPicker');
   for (let i = 1; i <= 10; i++) {
     const btn = document.createElement('button');
@@ -996,12 +1426,24 @@
   });
 
   function openWrite() {
+    const nameField = document.getElementById('reviewerName');
+    if (currentUser) {
+      nameField.value = currentUser.display_name;
+      nameField.disabled = true;
+      document.getElementById('reviewerNameField').querySelector('label').textContent = 'Your Name (from account)';
+    } else {
+      nameField.disabled = false;
+      nameField.value = '';
+      document.getElementById('reviewerNameField').querySelector('label').textContent = 'Your Name';
+    }
     document.getElementById('writeModal').classList.add('open');
     document.getElementById('albumName').focus();
   }
+
   function closeWrite() {
     document.getElementById('writeModal').classList.remove('open');
   }
+
   document.getElementById('openWriteBtn').addEventListener('click', openWrite);
   document.getElementById('closeWriteBtn').addEventListener('click', closeWrite);
   document.getElementById('writeModal').addEventListener('click', e => {
@@ -1033,7 +1475,7 @@
     try {
       const res = await fetch('/api/reviews', {
         method: 'POST',
-        headers: {'Content-Type':'application/json'},
+        headers: { 'Content-Type': 'application/json', ...authHeader() },
         body: JSON.stringify(body)
       });
       if (!res.ok) {
@@ -1045,6 +1487,8 @@
       selectedRating = 0;
       ratingPicker.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
       document.getElementById('charCount').textContent = '0';
+      document.getElementById('reviewerName').disabled = false;
+      document.getElementById('reviewerNameField').querySelector('label').textContent = 'Your Name';
       await loadReviews();
       await loadGenres();
       showToast('✓ Review published!', 'success');
@@ -1057,7 +1501,7 @@
     }
   });
 
-  // ── Detail Modal ───────────────────────────────────────────────────────────
+  // ── Detail Modal ─────────────────────────────────────────────────────────────
   function songListHtml(songs, reviewId) {
     if (!songs.length) return `<li class="song-empty">No track ratings yet — be the first to add one!</li>`;
     return songs.map((s, i) => `
@@ -1099,6 +1543,10 @@
     let songs = [];
     try { songs = await (await fetch(`/api/reviews/${id}/songs`)).json(); } catch {}
 
+    const reviewerHtml = r.username
+      ? `<button class="detail-reviewer-link" onclick="closeDetail();showProfile(event,'${r.username}')">${r.reviewer_name}</button>`
+      : `<strong>${r.reviewer_name}</strong>`;
+
     content.innerHTML = `
       <div class="detail-cover" style="background:${r.cover_color}20">
         <div class="detail-blur" style="background:${r.cover_color}"></div>
@@ -1116,7 +1564,7 @@
       </div>
       <p class="detail-text">${r.review_text}</p>
       <div class="detail-meta">
-        <span class="detail-reviewer">Review by <strong>${r.reviewer_name}</strong></span>
+        <span class="detail-reviewer">Review by ${reviewerHtml}</span>
         <div style="display:flex;align-items:center;gap:.75rem">
           <span class="detail-date">${timeAgo(r.created_at)}</span>
           <button class="like-btn ${liked ? 'liked' : ''}" id="detailLike" onclick="toggleLike(event, ${r.id})">
@@ -1148,11 +1596,8 @@
       </button>`;
 
     document.getElementById('detailModal').classList.add('open');
-    document.getElementById('closeDetailBtn').addEventListener('click', () => {
-      document.getElementById('detailModal').classList.remove('open');
-    });
+    document.getElementById('closeDetailBtn').addEventListener('click', closeDetail);
 
-    // Build mini rating picker for song form
     let songRating = 0;
     const picker = document.getElementById('songRatingPicker');
     for (let i = 1; i <= 10; i++) {
@@ -1167,7 +1612,6 @@
       picker.appendChild(btn);
     }
 
-    // Song form submit
     document.getElementById('songForm').addEventListener('submit', async e => {
       e.preventDefault();
       const name = document.getElementById('songNameInput').value.trim();
@@ -1194,33 +1638,289 @@
       }
     });
 
-    // Song delete via event delegation on the list
     document.getElementById('songsList').addEventListener('click', async e => {
       const btn = e.target.closest('.song-delete');
       if (!btn) return;
-      const songId = btn.dataset.songId;
       try {
-        await fetch(`/api/songs/${songId}`, { method: 'DELETE' });
+        await fetch(`/api/songs/${btn.dataset.songId}`, { method: 'DELETE' });
         const updated = await (await fetch(`/api/reviews/${id}/songs`)).json();
         updateSongsUI(updated);
       } catch {}
     });
   }
+
+  function closeDetail() {
+    document.getElementById('detailModal').classList.remove('open');
+  }
+
   document.getElementById('detailModal').addEventListener('click', e => {
-    if (e.target === e.currentTarget) document.getElementById('detailModal').classList.remove('open');
+    if (e.target === e.currentTarget) closeDetail();
   });
 
-  // Keyboard close
+  // ── Auth Modal ───────────────────────────────────────────────────────────────
+  function openAuthModal(tab = 'login') {
+    document.getElementById('authModal').classList.add('open');
+    switchAuthTab(tab);
+  }
+
+  function closeAuthModal() {
+    document.getElementById('authModal').classList.remove('open');
+  }
+
+  function switchAuthTab(tab) {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.getElementById('loginTab').style.display = tab === 'login' ? '' : 'none';
+    document.getElementById('registerTab').style.display = tab === 'register' ? '' : 'none';
+  }
+
+  document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
+  document.getElementById('openRegisterBtn').addEventListener('click', () => openAuthModal('register'));
+  document.getElementById('closeAuthBtn').addEventListener('click', closeAuthModal);
+  document.getElementById('authModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeAuthModal();
+  });
+  document.querySelectorAll('.auth-tab').forEach(t => {
+    t.addEventListener('click', () => switchAuthTab(t.dataset.tab));
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const errEl = document.getElementById('loginError');
+    errEl.classList.remove('visible');
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Logging in…';
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: document.getElementById('loginEmail').value,
+          password: document.getElementById('loginPassword').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Login failed');
+      localStorage.setItem(TOKEN_KEY, data.token);
+      currentUser = data.user;
+      updateNavAuth();
+      closeAuthModal();
+      e.target.reset();
+      showToast('Welcome back, ' + currentUser.display_name + '!', 'success');
+      await loadReviews();
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.classList.add('visible');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Log In';
+    }
+  });
+
+  document.getElementById('registerForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const errEl = document.getElementById('registerError');
+    errEl.classList.remove('visible');
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Creating account…';
+    try {
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('regUsername').value.trim(),
+          email: document.getElementById('regEmail').value.trim(),
+          password: document.getElementById('regPassword').value,
+          display_name: document.getElementById('regDisplayName').value.trim()
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Registration failed');
+      localStorage.setItem(TOKEN_KEY, data.token);
+      currentUser = data.user;
+      updateNavAuth();
+      closeAuthModal();
+      e.target.reset();
+      showToast('Welcome to Grooves, ' + currentUser.display_name + '!', 'success');
+      await loadReviews();
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.classList.add('visible');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Create Account';
+    }
+  });
+
+  // ── User dropdown ────────────────────────────────────────────────────────────
+  document.getElementById('avatarBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    document.getElementById('userDropdown').classList.toggle('open');
+  });
+  document.addEventListener('click', () => {
+    document.getElementById('userDropdown').classList.remove('open');
+  });
+  document.getElementById('myProfileBtn').addEventListener('click', () => {
+    document.getElementById('userDropdown').classList.remove('open');
+    if (currentUser) showProfile(null, currentUser.username);
+  });
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    document.getElementById('userDropdown').classList.remove('open');
+    const token = getToken();
+    if (token) {
+      await fetch('/api/auth/logout', { method: 'POST', headers: { 'Authorization': `Bearer ${token}` } }).catch(() => {});
+    }
+    localStorage.removeItem(TOKEN_KEY);
+    currentUser = null;
+    updateNavAuth();
+    showHomeView();
+    showToast('Signed out', '');
+    await loadReviews();
+  });
+
+  // ── Profile view ─────────────────────────────────────────────────────────────
+  function showHomeView() {
+    currentView = 'home';
+    document.getElementById('homeContent').style.display = '';
+    document.getElementById('profileView').style.display = 'none';
+  }
+
+  async function showProfile(e, username) {
+    if (e) e.stopPropagation();
+    currentView = 'profile';
+    document.getElementById('homeContent').style.display = 'none';
+    document.getElementById('profileView').style.display = '';
+
+    // Reset to loading state
+    document.getElementById('profileAvatar').textContent = username[0].toUpperCase();
+    document.getElementById('profileAvatar').style.background = '#2563eb';
+    document.getElementById('profileName').textContent = 'Loading…';
+    document.getElementById('profileUsername').textContent = '';
+    document.getElementById('profileBio').textContent = '';
+    document.getElementById('profileStatReviews').textContent = '–';
+    document.getElementById('profileStatSince').textContent = '–';
+    document.getElementById('profileEditBtn').style.display = 'none';
+    document.getElementById('profileReviewsGrid').innerHTML = '';
+
+    try {
+      const res = await fetch(`/api/users/${encodeURIComponent(username)}`);
+      if (!res.ok) throw new Error('User not found');
+      const { user, reviews: userReviews } = await res.json();
+
+      document.getElementById('profileAvatar').textContent = user.display_name[0].toUpperCase();
+      document.getElementById('profileAvatar').style.background = user.avatar_color;
+      document.getElementById('profileName').textContent = user.display_name;
+      document.getElementById('profileUsername').textContent = '@' + user.username;
+      document.getElementById('profileBio').textContent = user.bio || '';
+      document.getElementById('profileStatReviews').textContent = userReviews.length;
+      document.getElementById('profileStatSince').textContent = new Date(user.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+      if (currentUser && currentUser.username.toLowerCase() === user.username.toLowerCase()) {
+        const editBtn = document.getElementById('profileEditBtn');
+        editBtn.style.display = '';
+        editBtn.onclick = () => openEditProfile(user);
+      }
+
+      const grid = document.getElementById('profileReviewsGrid');
+      if (userReviews.length === 0) {
+        grid.innerHTML = `<div class="state-box" style="grid-column:1/-1">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M9 19V6l12-3v13M9 19c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm12-3c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/>
+          </svg>
+          <p>No reviews yet.</p></div>`;
+      } else {
+        grid.innerHTML = userReviews.map(renderCard).join('');
+        grid.querySelectorAll('.card').forEach(card => {
+          card.addEventListener('click', ev => {
+            if (ev.target.closest('.like-btn') || ev.target.closest('.reviewer-link')) return;
+            // Merge profile reviews into global reviews array for openDetail
+            userReviews.forEach(r => { if (!reviews.find(x => x.id === r.id)) reviews.push(r); });
+            openDetail(Number(card.dataset.id));
+          });
+        });
+      }
+    } catch {
+      document.getElementById('profileName').textContent = 'User not found';
+      document.getElementById('profileUsername').textContent = '';
+    }
+  }
+
+  document.getElementById('backToHomeBtn').addEventListener('click', showHomeView);
+
+  document.getElementById('logoLink').addEventListener('click', e => {
+    e.preventDefault();
+    showHomeView();
+  });
+
+  // ── Edit Profile ─────────────────────────────────────────────────────────────
+  function openEditProfile(user) {
+    document.getElementById('editDisplayName').value = user.display_name;
+    document.getElementById('editBio').value = user.bio || '';
+    document.getElementById('bioCharCount').textContent = (user.bio || '').length;
+    document.getElementById('editProfileModal').classList.add('open');
+  }
+
+  document.getElementById('editBio').addEventListener('input', function() {
+    document.getElementById('bioCharCount').textContent = this.value.length;
+  });
+
+  document.getElementById('closeEditProfileBtn').addEventListener('click', () => {
+    document.getElementById('editProfileModal').classList.remove('open');
+  });
+  document.getElementById('editProfileModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) document.getElementById('editProfileModal').classList.remove('open');
+  });
+
+  document.getElementById('editProfileForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const errEl = document.getElementById('editProfileError');
+    errEl.classList.remove('visible');
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    try {
+      const res = await fetch('/api/users/me', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', ...authHeader() },
+        body: JSON.stringify({
+          display_name: document.getElementById('editDisplayName').value.trim(),
+          bio: document.getElementById('editBio').value.trim()
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to update');
+      currentUser = { ...currentUser, ...data.user };
+      updateNavAuth();
+      document.getElementById('editProfileModal').classList.remove('open');
+      showToast('Profile updated!', 'success');
+      showProfile(null, currentUser.username);
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.classList.add('visible');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Save Changes';
+    }
+  });
+
+  // ── Keyboard close ───────────────────────────────────────────────────────────
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       document.getElementById('writeModal').classList.remove('open');
       document.getElementById('detailModal').classList.remove('open');
+      document.getElementById('authModal').classList.remove('open');
+      document.getElementById('editProfileModal').classList.remove('open');
     }
   });
 
-  // ── Init ───────────────────────────────────────────────────────────────────
-  loadGenres();
-  loadReviews();
+  // ── Init ─────────────────────────────────────────────────────────────────────
+  async function init() {
+    await fetchMe();
+    loadGenres();
+    loadReviews();
+  }
+  init();
 </script>
 </body>
 </html>
